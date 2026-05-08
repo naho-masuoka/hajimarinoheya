@@ -2,8 +2,19 @@ function initWorksAutoSlider() {
     const worksSlider = document.querySelector('.worksSlider');
     const worksGrid = document.querySelector('.worksGrid');
     const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const existingController = worksSlider && worksSlider.__worksAutoSliderController;
 
-    if (!worksSlider || !worksGrid || reduceMotionQuery.matches || worksGrid.classList.contains('is-auto-sliding')) {
+    if (!worksSlider || !worksGrid || reduceMotionQuery.matches) {
+        return;
+    }
+
+    if (existingController) {
+        existingController.refresh();
+        existingController.resume();
+        return;
+    }
+
+    if (worksGrid.classList.contains('is-auto-sliding')) {
         return;
     }
 
@@ -93,6 +104,40 @@ function initWorksAutoSlider() {
         animationFrameId = window.requestAnimationFrame(step);
     }
 
+    function startAnimation() {
+        if (animationFrameId || reduceMotionQuery.matches) {
+            return;
+        }
+
+        lastTimestamp = 0;
+        animationFrameId = window.requestAnimationFrame(step);
+    }
+
+    function stopAnimation() {
+        if (!animationFrameId) {
+            return;
+        }
+
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+        lastTimestamp = 0;
+    }
+
+    function resetInteractionState() {
+        isHoverPaused = false;
+        isFocusPaused = false;
+        isDragging = false;
+        startedOnLink = false;
+        preventClickAfterDrag = false;
+
+        if (activePointerId !== null && worksSlider.hasPointerCapture(activePointerId)) {
+            worksSlider.releasePointerCapture(activePointerId);
+        }
+
+        activePointerId = null;
+        syncPausedState();
+    }
+
     function handlePointerEnd(pointerId, shouldKeepClickSuppressed) {
         if (activePointerId !== pointerId) {
             return;
@@ -117,8 +162,19 @@ function initWorksAutoSlider() {
         syncPausedState();
     }
 
-    measureLoopWidth();
-    renderOffset();
+    function refreshSlider() {
+        measureLoopWidth();
+        renderOffset();
+    }
+
+    function resumeSlider() {
+        resetInteractionState();
+        refreshSlider();
+        stopAnimation();
+        startAnimation();
+    }
+
+    refreshSlider();
 
     worksSlider.addEventListener('mouseenter', function () {
         isHoverPaused = true;
@@ -204,17 +260,43 @@ function initWorksAutoSlider() {
     });
 
     window.addEventListener('resize', function () {
-        measureLoopWidth();
-        renderOffset();
+        refreshSlider();
     });
 
-    animationFrameId = window.requestAnimationFrame(step);
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+            resetInteractionState();
+            stopAnimation();
+            return;
+        }
+
+        resumeSlider();
+    });
+
+    window.addEventListener('pagehide', function () {
+        resetInteractionState();
+        stopAnimation();
+    });
+
+    window.addEventListener('pageshow', function () {
+        resumeSlider();
+    });
+
+    startAnimation();
 
     reduceMotionQuery.addEventListener('change', function (event) {
-        if (event.matches && animationFrameId) {
-            window.cancelAnimationFrame(animationFrameId);
+        if (event.matches) {
+            stopAnimation();
+            return;
         }
+
+        resumeSlider();
     });
+
+    worksSlider.__worksAutoSliderController = {
+        refresh: refreshSlider,
+        resume: resumeSlider
+    };
 }
 
 window.initWorksAutoSlider = initWorksAutoSlider;

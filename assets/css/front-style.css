@@ -241,14 +241,6 @@ select{
     margin-inline:auto;
 }
 
-/* section{
-    position:relative;
-
-    padding:
-        clamp(72px, 10vw, 140px)
-        0;
-} */
-
 /* =========================
     タイポグラフィ
 ========================= */
@@ -751,6 +743,61 @@ p{
 .serviceIntroCard:hover .serviceIntroCard__title,
 .serviceIntroCard:active .serviceIntroCard__title{
     color:#ff7473;
+}
+
+@media screen and (max-width:767px){
+
+    .serviceIntroCard__linkWrap{
+        display:block;
+    }
+
+    .serviceIntroCard{
+        display:grid;
+        grid-template-columns:minmax(104px, 34vw) minmax(0, 1fr);
+        grid-template-areas:
+            "title title"
+            "media desc";
+        align-items:center;
+        gap:14px 12px;
+        padding:16px 14px 18px;
+        margin:8px 0;
+    }
+
+    .serviceIntroCard__linkWrap:nth-child(even) .serviceIntroCard{
+        grid-template-columns:minmax(0, 1fr) minmax(104px, 34vw);
+        grid-template-areas:
+            "title title"
+            "desc media";
+    }
+
+    .serviceIntroCard__title{
+        grid-area:title;
+        margin:0 auto;
+        font-size:clamp(1rem, 4.8vw, 1.25rem);
+        padding:0.4em 1em;
+    }
+
+    .serviceIntroCard__blob{
+        grid-area:media;
+        width:min(100%, 132px);
+        justify-self:center;
+        box-shadow:0 0 6px gray;
+    }
+
+    .serviceIntroCard__desc{
+        grid-area:desc;
+        width:100%;
+        margin-top:0;
+        font-size:0.98rem;
+        line-height:1.7;
+        text-align:left;
+    }
+
+    .media-back__text{
+        bottom:14px;
+        padding:8px 14px;
+        font-size:0.9rem;
+    }
 }
 
 /* =========================

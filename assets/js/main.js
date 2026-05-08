@@ -7,7 +7,7 @@ const serviceItems = [
         alt: 'ホームページ制作のイメージ',
         desc: '想いを大切に、ハートに届くホームページ制作。',
         backImage: 'assets/img/front/services/robots.png', // 裏面画像（仮）
-        link: 'LP/homepage.html',
+        link: 'homepage/index.html',
         backText: '詳しく見る'
     },
     {
@@ -16,7 +16,7 @@ const serviceItems = [
         alt: '名刺・ショップカードのイメージ',
         desc: '手に取った瞬間に印象に残り、あなたらしさが伝わる一枚で、心に残る出会いを。',
         backImage: 'assets/img/front/services/robots.png', // 裏面画像（仮）
-        link: 'LP/businessCard.html',
+        link: 'business-card/index.html',
         backText: '詳しく見る'
     },
     {
@@ -25,7 +25,7 @@ const serviceItems = [
         alt: 'SNS・バナー画像のイメージ',
         desc: '見るだけで、わくわくするSNS画像やバナーを制作。',
         backImage: 'assets/img/front/services/robots.png', // 裏面画像（仮）
-        link: 'LP/sns.html',
+        link: 'sns/index.html',
         backText: '詳しく見る'
     }
 ];
@@ -127,7 +127,7 @@ function renderServiceItems() {
 
     serviceList.innerHTML = serviceItems.map(function (serviceItem) {
         return `
-            <a class="serviceIntroCard__linkWrap" href="${serviceItem.link}" target="_blank" rel="noopener">
+            <a class="serviceIntroCard__linkWrap" href="${serviceItem.link}" rel="noopener">
                 <article class="serviceIntroCard">
                     <h3 class="serviceIntroCard__title">${serviceItem.title}</h3>
                     <div class="serviceIntroCard__blob">
