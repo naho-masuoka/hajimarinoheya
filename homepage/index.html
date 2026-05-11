@@ -10,8 +10,11 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
 
+    <!-- JS -->
+    <script src="../assets/js/main.js" defer></script>
 </head>
 <!-- メインビジュアル -->
 <section class="h-lp-mainVisual">
@@ -67,7 +70,7 @@
 </section>
 <section class="h-lp-article center-wrap lp-photo-message-section">
     <h2 class="h-lp-hajimari-title lp-photo-message-title">
-        「はじまりのへや」が大切にしていること
+       <span style="font-size:1.2rem;"> 「はじまりのへや」</span>が大切にしている想い
     </h2>
     <div class="lp-photo-message-shell">
         <div class="lp-photo-message-header" aria-hidden="true">
@@ -82,11 +85,11 @@
                         <div class="lp-photo-note-body">
 
                             <p class="h-lp-hajimari-desc lp-photo-message-desc">
-                                見るだけで、どこかワクワクしてくる！<br><br>
                                 はじまりを迎えられ、一歩を踏み出した方がご自身のホームページをご覧になった時にパワーをもらえる。
                                 <br><br>
+                                見るだけで、どこかワクワクしてくる！<br><br>
                                 そんなホームページ制作を心がけること。<br><br>
-                                世界に一人しかいないご縁を頂いた方のためだけに、オンリーワンのホームページを作ること<br><br>
+                                世界に一人しかいないあなたと、これからサイトを通して出会う方のためだけに、オンリーワンのホームページを作ること<br><br>
                                 インターネットが苦手だと感じている方にも、
                                 専門用語は使わず、ご自身のペースに合わせてじっくり、ゆっくりサポートします。
                             </p>
@@ -108,7 +111,7 @@
     </div>
 </section>
 <section class="lp-contact-center">
-    <a href="#" class="lp-contact-btn">まずは話してみる</a>
+    <a href="https://nm-works.com/#contact" class="lp-contact-btn">まずは話してみる</a>
 </section>
 <section class="lp-flow-stage">
     <div class="lp-flow-stage-inner">
@@ -118,9 +121,9 @@
                 <span class="lp-flow-step">STEP 01</span>
                 <div class="lp-flow-card-body">
                     <p class="lp-flow-card-kicker">はじめの一歩</p>
-                    <h3 class="lp-flow-card-title">まずは話してみる</h3>
+                    <h3 class="lp-flow-card-title">まずは話してみる（無料）</h3>
                     <p class="lp-flow-card-text">
-                        ご希望や今感じている疑問や、ご希望をお聞かせください。
+                        ご希望や今感じている疑問・ホームページに何を込めたいのか等々お聞かせください。
                         まだ言葉になっていない状態でも大丈夫です。
                         一緒に整理していきましょう♪
                     </p>
@@ -130,7 +133,7 @@
                 <span class="lp-flow-step">STEP 02</span>
                 <div class="lp-flow-card-body">
                     <p class="lp-flow-card-kicker">想いを整理する</p>
-                    <h3 class="lp-flow-card-title">ヒアリング</h3>
+                    <h3 class="lp-flow-card-title">ヒアリング（無料）</h3>
                     <p class="lp-flow-card-text">
                         どんな人に届けたいか、どんな雰囲気が合うか、
                         更に発展せるご提案をたくさんお聞かせください。
@@ -236,16 +239,122 @@
                 </ul>
             </article>
         </div>
-        
+
     </div>
 </section>
+<section class="workItems">
+    <h2>かたちにしてきた想い</h2>
+    <div class="homepageWorksList" data-homepage-works-list></div>
+</section>
 <style>
+    .workItems {
+        width: 100%;
+        margin: 0;
+        padding: 40px 16px 100px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: linear-gradient(180deg, #fff7b2 0%, #fdf4f8 52%, #fff7b2 100%);
+    }
+
+    .workItems h2 {
+        width: 100%;
+        text-align: center;
+        font-size: 2rem;
+        line-height: 1.4;
+        margin-bottom: 28px;
+        color: #5c6f95;
+    }
+
+    .homepageWorksList {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        justify-items: center;
+        margin: 0 auto;
+        width: min(100%, 1360px);
+    }
+
+    @media (min-width: 768px) {
+        .homepageWorksList {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            justify-items: center;
+        }
+    }
+
+    .homepageWorksItem {
+        width: min(100%, 320px);
+    }
+
+    .homepageWorksItem a {
+        display: block;
+        width: 100%;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .homepageWorksItem img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        margin-bottom: 14px;
+    }
+
+    .homepageWorksItem h3 {
+        font-size: 1.2rem;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+
+    .homepageWorksItem p {
+        font-size: 0.98rem;
+        line-height: 1.9;
+    }
+
+    @media (min-width: 768px) {
+        .workItems {
+            padding: 56px 32px 72px;
+        }
+
+        .workItems h2 {
+            font-size: 2.4rem;
+            margin-bottom: 36px;
+        }
+
+        .homepageWorksList {
+            width: min(100%, 1500px);
+            gap: 40px;
+        }
+
+        .homepageWorksItem {
+            width: min(100%, 420px);
+        }
+
+        .homepageWorksItem img {
+            border-radius: 18px;
+            margin-bottom: 18px;
+        }
+
+        .homepageWorksItem h3 {
+            font-size: 1.65rem;
+            margin-bottom: 14px;
+        }
+
+        .homepageWorksItem p {
+            font-size: 1.12rem;
+            line-height: 2;
+        }
+    }
+
+
     .lp-contact-center {
         position: fixed;
         left: 50%;
+        right: auto;
         bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        width: 80%;
-        max-width: 500px;
+        width: min(80%, 500px);
         margin: 0;
         transform: translateX(-50%);
         text-align: center;
@@ -293,7 +402,7 @@
     }
 
     .lp-scroll-panel-lead {
-        color: #4d6588;
+        color: #5c6f95;
         text-align: center;
         font-size: 1.5rem;
         line-height: 1.7;
@@ -302,7 +411,7 @@
     .lp-flow-stage {
         position: relative;
         padding: 42px 0 120px;
-        background: linear-gradient(180deg, #e9f5ff 0%, #fdf3f8 55%, #fffdf7 100%);
+        background: linear-gradient(180deg, #fffdf7 0%, #fdf3f8 55%, #e9f5ff 100%);
         overflow: hidden;
     }
 
@@ -457,7 +566,7 @@
     .lp-price-section {
         position: relative;
         padding: 56px 0 120px;
-        background: linear-gradient(180deg, #fffdf7 0%, #fdf4f8 52%, #edf7ff 100%);
+        background: linear-gradient(180deg, #ffe0e0 0%, #fdf4f8 52%, #fff7b2 100%);
         overflow: hidden;
     }
 
@@ -527,7 +636,7 @@
         font-size: 1rem;
         line-height: 1.8;
         margin-bottom: 14px;
-        text-align:center;
+        text-align: center;
     }
 
     .lp-price-amount {
@@ -535,7 +644,7 @@
         font-size: clamp(2.2rem, 7vw, 3rem);
         line-height: 1.1;
         margin-bottom: 20px;
-        text-align:right;
+        text-align: right;
     }
 
     .lp-price-tax {
@@ -563,7 +672,7 @@
         padding-left: 24px;
         color: #66758f;
         line-height: 1.75;
-        font-size:1.2rem;
+        font-size: 1.2rem;
     }
 
     .lp-price-list li::before {
@@ -588,12 +697,17 @@
 
     @media (min-width: 684px) {
         .lp-contact-center {
-            position: static;
+            position: fixed;
             width: 500px;
             max-width: 100%;
-            margin: 0 auto 48px;
+            margin: 0;
+            left: auto;
+            right: 32px;
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            text-align: center;
+            z-index: 20;
             transform: none;
-            pointer-events: auto;
+            pointer-events: none;
         }
 
         .lp-contact-btn {
@@ -703,13 +817,13 @@
 
     body {
         overflow-x: hidden;
-        font-family: 'M PLUS Rounded 1c', sans-serif;
+        font-family: 'Zen Maru Gothic', sans-serif;
         font-weight: 700;
         font-size: 1rem;
         line-height: 1.7;
         color: #5b4f3e;
         background: #fff;
-        padding-bottom: 110px;
+        /* padding-bottom: 110px; */
         -webkit-text-size-adjust: 100%;
     }
 
@@ -797,7 +911,7 @@
         border-radius: 43% 57% 55% 45% / 80% 38% 62% 61%;
         background:
             linear-gradient(135deg, rgba(255, 125, 52, 0.28), rgba(255, 225, 96, 0.18) 28%, rgba(74, 193, 255, 0.12) 56%, rgba(103, 54, 204, 0.28) 100%),
-            url("/assets/img/lp/homepage.png") center center / cover no-repeat;
+            url("/assets/img/lp/homepage.webp") center center / cover no-repeat;
         box-shadow: 0 34px 72px rgba(4, 23, 86, 0.34);
         z-index: 1;
         animation: blobFloat 9s ease-in-out infinite;
@@ -925,7 +1039,6 @@
         width: 100%;
         max-width: 760px;
         box-sizing: border-box;
-        font-family: 'Yomogi', cursive;
         transform: rotate(-2deg);
         text-align: center;
         font-size: 1.05rem;
@@ -1213,7 +1326,7 @@
         filter: blur(2px);
     }
 
-    .lp-photo-visual::after {
+    /* .lp-photo-visual::after {
         content: "memories";
         position: absolute;
         left: 12px;
@@ -1222,7 +1335,7 @@
         letter-spacing: 0.08em;
         color: rgba(53, 88, 132, 0.72);
         transform: rotate(-10deg);
-    }
+    } */
 
     .lp-photo-sticker {
         position: absolute;
@@ -1250,7 +1363,7 @@
 
     .lp-photo-message-title {
         margin: 0 0 14px;
-        color: #4d6588;
+        color: #5c6f95;
         font-size: clamp(1.25rem, 3.5vw, 1.8rem);
         line-height: 1.45;
     }
@@ -1344,7 +1457,7 @@
         }
 
         .lp-price-lead {
-            font-size:1.2rem;
+            font-size: 1.2rem;
             margin: 22px 10px;
         }
 
@@ -1603,7 +1716,7 @@
         }
 
         .lp-photo-paper-image {
-            min-height: 220px;
+            min-height: 150px;
             padding: 12px 12px 34px;
         }
 

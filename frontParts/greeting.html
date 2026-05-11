@@ -3,26 +3,27 @@
         style="display:block;width:100%;margin:0;padding:0;">
         <path
             d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
-            fill="#c1d2ff"></path>
+            fill="#eef2fc"></path>
     </svg>
 </div>
 <div class="greetingIntro">
     <div class="greetingTitle">
-        <h2>ごあいさつ</h2>
+        <h2>ごあいさつ<br><span style="font-size:1rem;">〜はじまりのへやに込めた想い〜<span></h2>
     </div>
     <div class="greetingMessage">
-        <img src="assets/img/common/logo_white.png" alt="NAHO" class="naho-img">
+        <img src="assets/img/common/logo_white.png" alt="はじまりのへや" class="naho-img">
         <p class="greetingMessage-welcome">
             <span class="greetingMessage-welcome-title">ようこそ！</span><br>
             <span class="greetingMessage-welcome-ed">eデザイナー</span><span class="greetingMessage-welcome-no">の</span><span
                 class="greetingMessage-welcome-naho">NAHO</span><span class="greetingMessage-welcome-desu">です。</span>
         </p>
         <p>
-            はじまりのへやでは
+            <!-- 案2：屋号を強調タグで囲む -->
+            <strong>はじまりのへや</strong>では、
         </p>
         <p>
             個人・フリーランスの方向けに、
-            ホームページ・名刺・SNSバナーなどを制作しています。
+            <strong>ホームページ制作</strong>・名刺・SNSバナーなどを制作しています。
         </p>
         <p>
             きっと、たくさんのページをご覧になり、「誰なら任せられるんだろう？」
@@ -60,8 +61,9 @@
                     box-shadow:
                         0 10px 30px rgba(0, 0, 0, 0.05);
                     backdrop-filter: blur(8px);
-                    font-size: 1.5rem;">
-                    <p>
+                    font-size: 1.5rem;
+                    text-align:center;">
+                     <p style="padding: 40px 20px 20px;margin-bottom:0;">
                         「なんだか気になる」<br>
                         そんなセンサーがピピっと反応したときは、
                         ぜひご連絡ください♪
@@ -70,7 +72,7 @@
                 </div>
             </div>
         </details>
-        <h3>💛こんな方、大歓迎です💛</h3>
+        <h3>💛こんな方、大歓迎💛</h3>
         <ul>
             <li>初めてホームページを作る方</li>
             <li>必要以上に大きくなくていい、でも伝えられる場所は必要だと感じている方</li>
@@ -126,8 +128,8 @@
         padding: 90px 18px 70px;
         background:
             linear-gradient(180deg,
-                #c1d2ff 0%,
-                #dfe8ff 35%,
+                #eef2fc 0%,
+                #eff3fd 35%,
                 #fff6ef 100%);
     }
 
@@ -475,18 +477,6 @@ NAHO画像
         pointer-events: none;
         z-index: 2;
         opacity: 0.95;
-    }
-
-    .greetingMessage p:last-of-type {
-        /* background:
-            linear-gradient(135deg,
-                rgba(255, 248, 230, 0.92),
-                rgba(255, 255, 255, 0.92)); */
-
-        /* border: 2px dashed rgba(255, 190, 120, 0.45); */
-        /* border-radius: 30px; */
-        padding: 20px;
-        position: relative;
     }
 
     /* =========================

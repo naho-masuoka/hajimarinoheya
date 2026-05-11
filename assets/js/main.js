@@ -7,7 +7,7 @@ const serviceItems = [
         alt: 'ホームページ制作のイメージ',
         desc: '想いを大切に、ハートに届くホームページ制作。',
         backImage: 'assets/img/front/services/robots.png', // 裏面画像（仮）
-        link: 'homepage/index.html',
+        link: 'homepage',
         backText: '詳しく見る'
     },
     {
@@ -16,7 +16,7 @@ const serviceItems = [
         alt: '名刺・ショップカードのイメージ',
         desc: '手に取った瞬間に印象に残り、あなたらしさが伝わる一枚で、心に残る出会いを。',
         backImage: 'assets/img/front/services/robots.png', // 裏面画像（仮）
-        link: 'business-card/index.html',
+        link: 'business-card',
         backText: '詳しく見る'
     },
     {
@@ -25,7 +25,7 @@ const serviceItems = [
         alt: 'SNS・バナー画像のイメージ',
         desc: '見るだけで、わくわくするSNS画像やバナーを制作。',
         backImage: 'assets/img/front/services/robots.png', // 裏面画像（仮）
-        link: 'sns/index.html',
+        link: 'sns',
         backText: '詳しく見る'
     }
 ];
@@ -65,6 +65,55 @@ const worksItems = [
     }
 ];
 
+const homepageWorksItems = [
+    {
+        title: 'セラピースペース 碧の子守唄 様',
+        text: 'キーワードは碧と三日月。サロンオーナーの在田 静様が手掛ける波動調整サロン。',
+        image: 'assets/img/front/works/aono_komoriuta.png',
+        alt: 'セラピースペース碧の子守唄',
+        link: 'https://ari-ao.jp/'
+    },
+    {
+        title: '宇宙クリエイタータウン 様',
+        text: 'キーワードは宇宙。悦びの表現者たちが所属するクリエイター紹介サイト。',
+        image: 'assets/img/front//works/creator_town.png',
+        alt: '宇宙クリエイタータウン',
+        link: 'https://www.bodycare-artist.space/'
+    },
+    {
+        title: '笑劇編集舎 様',
+        text: 'キーワードは「笑」。どのページに対してもどこか笑える「大笑い」「くすっとする笑い」色んな笑が欲しい',
+        image: 'assets/img/front//works/shogeki-books.png',
+        alt: '笑劇編集舎',
+        link: 'https://shogeki-books.com/'
+    },
+    // ...他の実績
+];
+const businessCardWorksItems = [
+    {
+        title: 'Ｒｏｋｏ☆ 様',
+        text: '今を満たす音律と言霊のカラーカードリーディングセッション。',
+        image: 'assets/img/front/works/roko.png',
+        alt: 'Ｒｏｋｏ☆',
+        link: 'https://rokoroko.amebaownd.com'
+    },
+    {
+        title: '彩葉 ふわり 様',
+        text: '今を満たす音律と言霊のカラーカードリーディングセッション。',
+        image: 'assets/img/front/works/iroha_card.png',
+        alt: '彩葉 ふわり',
+        link: 'https://rokoroko.amebaownd.com'
+    },
+    {
+        title: '在田 静 様',
+        text: 'Happy波動になっちゃおうyeahのコンセプトを元に人生を創造するエネルギー変容が起きるサロン「碧の子守唄」を主宰',
+        image: 'assets/img/front/works/iroha_card.png',
+        alt: '在田 静',
+        link: 'https://ari-ao.jp/'
+    },
+    // ...他の実績
+];
+
 let serviceFlipTimer = null;
 
 function shuffleItems(items) {
@@ -100,6 +149,10 @@ async function loadPart(id, file) {
     const html = await response.text();
 
     const target = document.getElementById(id);
+
+    if (!target) {
+        return;
+    }
 
     target.innerHTML = html;
     executeEmbeddedScripts(target);
@@ -221,6 +274,35 @@ function renderWorksItems() {
     }
 }
 
+function resolvePagePath(path, depth) {
+    if (!path || /^([a-z]+:)?\/\//i.test(path) || path.startsWith('/') || path.startsWith('#')) {
+        return path;
+    }
+
+    return `${'../'.repeat(depth)}${path.replace(/^\.\//, '')}`;
+}
+
+// homepage/index.htmlで使用する
+function renderHomepageWorks() {
+    const homepageWorksList = document.querySelector('[data-homepage-works-list]');
+
+    if (!homepageWorksList) {
+        return;
+    }
+
+    homepageWorksList.innerHTML = homepageWorksItems.map(function (item) {
+        return `
+            <article class="homepageWorksItem">
+                <a href="${item.link}" target="_blank" rel="noopener">
+                    <img src="${resolvePagePath(item.image, 1)}" alt="${item.alt}">
+                    <h3>${item.title}</h3>
+                    <p>${item.text}</p>
+                </a>
+            </article>
+        `;
+    }).join('');
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     loadPart('mainVisual', 'frontParts/mainVisual.html');
     loadPart('services', 'frontParts/service.html');
@@ -229,7 +311,7 @@ window.addEventListener('DOMContentLoaded', () => {
     loadPart('works', 'frontParts/works.html');
     loadPart('flow', 'frontParts/flow.html');
     loadPart('contact', 'frontParts/contact.html');
-    loadPart('footer', 'frontParts/footer.html');s
+    loadPart('finally', 'frontParts/finally.html');
+    loadPart('footer', 'frontParts/footer.html');
+    renderHomepageWorks();
 });
-// loadPart('flow', 'frontParts/flow.html');
-// loadPart('footer', 'frontParts/footer.html');

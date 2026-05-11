@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名刺デザイン LP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: #f8f5f1;
+            color: #2f2f2f;
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: auto;
+        }
+
+        section {
+            padding: 120px 0;
+        }
+
+        .sub-title {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            color: #b28f6a;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 6vw, 5.8rem);
+            line-height: 1.4;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.8rem);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        p {
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 34px;
+            border-radius: 100px;
+            text-decoration: none;
+            transition: .3s;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+        }
+
+        .btn-black {
+            background: #2f2f2f;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* hero */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: "";
+            width: 500px;
+            height: 500px;
+            background: #ead8c7;
+            border-radius: 50%;
+            position: absolute;
+            top: -250px;
+            right: -100px;
+            opacity: .5;
+        }
+
+        .hero-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy {
+            font-size: 1.15rem;
+            max-width: 520px;
+            margin-bottom: 45px;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 650px;
+        }
+
+        .photo {
+            position: absolute;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,.08);
+        }
+
+        .photo img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo1 {
+            width: 70%;
+            height: 440px;
+            top: 0;
+            right: 0;
+            transform: rotate(5deg);
+        }
+
+        .photo2 {
+            width: 55%;
+            height: 320px;
+            bottom: 20px;
+            left: 0;
+            transform: rotate(-7deg);
+        }
+
+        .message-card {
+            background: rgba(255,255,255,.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 30px;
+            padding: 35px;
+            position: absolute;
+            left: 40px;
+            top: 180px;
+            width: 320px;
+        }
+
+        .message-card p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* concept */
+
+        .concept {
+            text-align: center;
+            background: white;
+        }
+
+        .concept-text {
+            max-width: 850px;
+            margin: 50px auto 0;
+            font-size: 1.3rem;
+            line-height: 2.4;
+            color: #444;
+        }
+
+        /* before after */
+
+        .ba-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 70px;
+        }
+
+        .ba-box {
+            border-radius: 40px;
+            padding: 50px;
+            background: white;
+        }
+
+        .before {
+            border: 1px dashed #cfcfcf;
+        }
+
+        .after {
+            background: #384364;
+            color: white;
+        }
+
+        .after p,
+        .after li {
+            color: #d9dfeb;
+        }
+
+        .label {
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: .9rem;
+            letter-spacing: .2em;
+        }
+
+        .ba-box h3 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 18px;
+            color: #666;
+        }
+
+        /* flow */
+
+        .flow-wrap {
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .road {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(#f1d5bc,#d8c3ae,#f1d5bc);
+            transform: translateX(-50%);
+            border-radius: 100px;
+        }
+
+        .flow-item {
+            width: 45%;
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            margin-bottom: 60px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,.04);
+        }
+
+        .flow-item:nth-child(odd) {
+            margin-left: auto;
+        }
+
+        .flow-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .number {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #384364;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* type */
+
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 25px;
+            margin-top: 70px;
+        }
+
+        .type-box {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .type-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #f2e5d7;
+            margin: auto auto 25px;
+        }
+
+        .type-box h3 {
+            margin-bottom: 15px;
+            font-weight: 400;
+            font-size: 1.4rem;
+        }
+
+        /* cta */
+
+        .cta-box {
+            background: #384364;
+            color: white;
+            border-radius: 45px;
+            padding: 90px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: "";
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.06);
+            position: absolute;
+            right: -120px;
+            top: -180px;
+        }
+
+        .cta-box p {
+            color: #dce3ef;
+            margin: 35px auto 45px;
+            max-width: 700px;
+        }
+
+        .btn-white {
+            background: white;
+            color: #384364;
+        }
+
+        @media screen and (max-width: 900px) {
+
+            section {
+                padding: 90px 0;
+            }
+
+            .hero-wrap,
+            .ba-grid,
+            .type-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                height: 500px;
+            }
+
+            .message-card {
+                width: 240px;
+                padding: 25px;
+                left: 10px;
+                top: 170px;
+            }
+
+            .photo1 {
+                width: 80%;
+                height: 320px;
+            }
+
+            .photo2 {
+                width: 65%;
+                height: 220px;
+            }
+
+            .flow-wrap {
+                padding-left: 20px;
+            }
+
+            .road {
+                left: 20px;
+            }
+
+            .flow-item,
+            .flow-item:nth-child(odd) {
+                width: calc(100% - 40px);
+                margin-left: 40px;
+            }
+
+            .type-grid {
+                gap: 20px;
+            }
+
+            .cta-box {
+                padding: 60px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="container hero-wrap">
+
+            <div>
+                <p class="sub-title">BUSINESS CARD DESIGN</p>
+
+                <h1>
+                    名刺は、<br>
+                    “どんな人か”を伝えるもの。
+                </h1>
+
+                <p class="hero-copy">
+                    連絡先を渡すだけじゃなく、
+                    空気感や想いまで伝わるような一枚を。
+                    あなたらしい世界観を、
+                    やさしく整えていきます。
+                </p>
+
+                <a href="#" class="btn btn-black">制作相談をする</a>
+            </div>
+
+            <div class="hero-image">
+
+                <div class="photo photo1">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop" alt="">
+                </div>
+
+                <div class="photo photo2">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="">
+                </div>
+
+                <div class="message-card">
+                    <p>
+                        「なんか素敵だった」
+                        そんなふうに、
+                        覚えてもらえる名刺を。
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="concept">
+        <div class="container">
+
+            <p class="sub-title">CONCEPT</p>
+
+            <h2>
+                売り込むより、<br>
+                好きになってもらうデザイン。
+            </h2>
+
+            <p class="concept-text">
+                名刺交換のあと、ふと思い出してもらえること。
+                「この人にお願いしたいな」と感じてもらえること。
+                そんな空気感を、余白や紙質、色や言葉で整えていきます。
+            </p>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <p class="sub-title">BEFORE / AFTER</p>
+
+            <h2>
+                ありがちな名刺と、<br>
+                世界観のある名刺。
+            </h2>
+
+            <div class="ba-grid">
+
+                <div class="ba-box before">
+                    <span class="label">BEFORE</span>
+
+                    <h3>情報だけ並んでいる</h3>
+
+                    <ul>
+                        <li>・ テンプレっぽい</li>
+                        <li>・ 印象に残らない</li>
+                        <li>・ 誰の名刺かわからなくなる</li>
+                        <li>・ SNSと雰囲気がバラバラ</li>
+                    </ul>
+                </div>
+
+                <div class="ba-box after">
+                    <span class="label">AFTER</span>
+
+                    <h3>空気感まで伝わる</h3>
+
+                    <ul>
+                        <li>・ 「この人っぽい」が伝わる</li>
+                        <li>・ 会話のきっかけになる</li>
+                        <li>・ ブランドの統一感が出る</li>
+                        <li>・ 覚えてもらいやすくなる</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <p class="sub-title">FLOW</p>
+
+            <h2>
+                一緒に、少しずつ。
+            </h2>
+
+            <div class="flow-wrap">
+
+                <div class="road"></div>
+
+                <div class="flow-item">
+                    <div class="number">01</div>
+                    <h3>お話を聞く</h3>
+                    <p>
+                        どんな活動をしているのか、
+                        どんな雰囲気が好きなのかをお聞きします。
+                    </p>
+                </div>
+
+                <div class="flow-item">
+                    <div class="number">02</div>
+                    <h3>世界観を整理する</h3>
+                    <p>
+                        色・写真・フォントなど、
+                        あなたらしい方向性を整えていきます。
+                    </p>
+                </div>
+
+                <div class="flow-item">
+                    <div class="number">03</div>
+                    <h3>デザイン制作</h3>
+                    <p>
+                        余白や紙質も含めて、
+                        “雰囲気が伝わる”デザインを作ります。
+                    </p>
+                </div>
+
+                <div class="flow-item">
+                    <div class="number">04</div>
+                    <h3>お届け</h3>
+                    <p>
+                        初めて配る瞬間が楽しみになるような、
+                        一枚に仕上げます。
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <p class="sub-title">STYLE TYPE</p>
+
+            <h2>
+                あなたは、どの雰囲気？
+            </h2>
+
+            <div class="type-grid">
+
+                <div class="type-box">
+                    <div class="type-circle"></div>
+                    <h3>Natural</h3>
+                    <p>やさしく、やわらかく。</p>
+                </div>
+
+                <div class="type-box">
+                    <div class="type-circle"></div>
+                    <h3>Minimal</h3>
+                    <p>静かな余白を大切に。</p>
+                </div>
+
+                <div class="type-box">
+                    <div class="type-circle"></div>
+                    <h3>Warm</h3>
+                    <p>親しみや温度感を。</p>
+                </div>
+
+                <div class="type-box">
+                    <div class="type-circle"></div>
+                    <h3>Elegant</h3>
+                    <p>上品で繊細な印象に。</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <div class="cta-box">
+
+                <p class="sub-title">CONTACT</p>
+
+                <h2>
+                    あなたらしい“はじめまして”を、<br>
+                    一緒につくる。
+                </h2>
+
+                <p>
+                    「まだイメージが固まっていない」でも大丈夫です。
+                    お話ししながら、少しずつ形にしていきます。
+                </p>
+
+                <a href="#" class="btn btn-white">お問い合わせはこちら</a>
+
+            </div>
+
+        </div>
+    </section>
+
+</body>
+
+</html>

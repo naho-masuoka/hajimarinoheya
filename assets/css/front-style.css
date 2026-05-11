@@ -188,12 +188,13 @@
 }
 
 html{
-    scroll-behavior:smooth;
+    /* scroll-behavior:smooth; */
+    scroll-behavior:auto;
 }
 
 body{
     overflow-x:hidden;
-    font-family:'M PLUS Rounded 1c', sans-serif;
+    font-family: 'Zen Maru Gothic', sans-serif;
     font-weight:700;
     font-size:1rem;
     line-height:1.7;
@@ -241,6 +242,14 @@ select{
     margin-inline:auto;
 }
 
+/* section{
+    position:relative;
+
+    padding:
+        clamp(72px, 10vw, 140px)
+        0;
+} */
+
 /* =========================
     タイポグラフィ
 ========================= */
@@ -261,6 +270,9 @@ h2{
 
 p{
     font-size:clamp(1rem, 2vw, 1.15rem);
+}
+.yomogi{
+    font-family: 'Yomogi', cursive;
 }
 
 /* =========================
@@ -319,7 +331,7 @@ p{
 
     overflow:hidden;
 
-    background-image:url("../img/front/mainVisual.png");
+    background-image:url("../img/front/mainVisual.webp");
     background-repeat:no-repeat;
     background-position:center;
     background-size:cover;
@@ -407,7 +419,7 @@ p{
 
 .mainTitle{
     margin-bottom:16px;
-
+font-family: "Kaisei Decol", serif;
     font-size:clamp(3rem, 6vw, 5rem);
     line-height:1.15;
 
@@ -722,7 +734,7 @@ p{
 .serviceIntroCard__desc{
     width:min(100%, 320px);
     margin-top:14px;
-    color:#5b4f3e;
+    color:#555;
     line-height:1.8;
     text-align:justify;
     font-size:1.2rem;
@@ -861,12 +873,6 @@ p{
         font-size:1rem;
     }
 
-    /* section{
-        padding:
-            clamp(56px, 9vw, 72px)
-            0;
-    } */
-
     .container{
         width:min(100% - 20px, 1200px);
     }
@@ -888,7 +894,7 @@ p{
 
     .mainTitle{
         margin-bottom:12px;
-        font-size:clamp(1.9rem, 11vw, 2.8rem);
+        font-size:clamp(1.9rem, 11vw, 2.9rem);
         line-height:1.2;
     }
 
@@ -898,7 +904,9 @@ p{
     .serviceIntroCard__title {
     font-size: clamp(1.2rem, 4vw, 1.5rem);
     }
-
+    .sticker-catch{
+        font-size:1em
+    }
 }
 
 /* =========================
